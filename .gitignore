@@ -4,3 +4,4 @@ make-backups/*.mime-activo.json
 make-backups/5587862_*.json
 make-backups/5645150_*.json
 make-backups/prompt_*_dic*.txt
+/5587862_*.json
