@@ -144,8 +144,9 @@ I[101]["mapper"]["data"].update({
  "pago_estado": "{{2.pago_estado}}"})
 
 # ── ruta nueva: correo al dueño con la foto + marcar el estado ───────────
-RES = ('{{if(contains(60.comprobante_datos; "CUENTA_DISTINTA"); "{A}"; if(contains(60.comprobante_datos; "MONTO_DISTINTO"); "{B}"; '
-       'if(contains(60.comprobante_datos; "SIN_PEDIDO"); "{C}"; "{D}")))}}')
+# OJO: .format() colapsa {{ }} a { }, por eso van cuádruples
+RES = ('{{{{if(contains(60.comprobante_datos; "CUENTA_DISTINTA"); "{A}"; if(contains(60.comprobante_datos; "MONTO_DISTINTO"); "{B}"; '
+       'if(contains(60.comprobante_datos; "SIN_PEDIDO"); "{C}"; "{D}")))}}}}')
 asunto = RES.format(A="🚨 REVISAR: cuenta distinta", B="⚠️ Monto distinto", C="⚠️ Comprobante sin pedido",
                     D="✅ Comprobante coincide") + " — {{1.contacts[].profile.name}}"
 estado = RES.format(A="comprobante_cuenta_distinta", B="comprobante_monto_distinto",

@@ -124,3 +124,12 @@ escenario temporal (ya borrado), 6 casos:
 | Sticker | vacío | aviso de archivo no legible |
 
 Archivo para importar: `5587862_fix_foto.json` (solo cambia el mensaje del módulo 12).
+
+## Corrección 6-dic (2): llaves sencillas en 530 y 531
+
+La prueba ya reconoció el comprobante, pero el asunto del correo (530) y `pago_estado` (531)
+quedaron con `{if(...)}` en vez de `{{if(...)}}`: `str.format()` en `comprobantes.py` colapsó
+las llaves dobles. Por eso se guardaba y se enviaba el texto de la fórmula en lugar del resultado.
+Arreglado en el script (llaves cuádruples) y en `fix_llaves.py` → `5587862_fix_llaves.json`.
+Ninguna otra fórmula del blueprint tiene llave sencilla. El registro de prueba se corrigió a mano
+a `comprobante_cuenta_distinta`.
