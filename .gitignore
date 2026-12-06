@@ -6,3 +6,4 @@ make-backups/5645150_*.json
 make-backups/prompt_*_dic*.txt
 /5587862_*.json
 /5645150_*.json
+make-backups/*_prompt.txt
