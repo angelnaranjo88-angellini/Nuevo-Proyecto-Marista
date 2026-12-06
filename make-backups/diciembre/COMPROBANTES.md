@@ -103,3 +103,24 @@ Módulos: 39 → 43. Modificados: 12, 60, 101, 106, 501. Prompt: 46,534 → 48,4
 
 Que la visión lea bien capturas reales de bancos mexicanos y que Gmail adjunte
 el archivo descargado de WhatsApp. Eso se confirma con una prueba real.
+
+## Corrección 6-dic: la foto nunca llegaba al agente
+
+**Causa:** el mensaje del módulo 12 usaba `ifempty(texto; 502.text; foto; fallback)` con 4 argumentos.
+En Make `ifempty()` solo acepta 2: con una foto devolvía `502.text` (vacío) y el agente recibía
+un mensaje vacío. Venía así desde que se agregó la lectura de imágenes (17-nov), así que las
+fotos de productos tampoco se estaban leyendo; los audios sí funcionaban.
+
+**Arreglo:** `ifempty` anidados de 2 en 2 (`diciembre/fix_ifempty.py`). Probado en Make con un
+escenario temporal (ya borrado), 6 casos:
+
+| Caso | Fórmula vieja | Fórmula nueva |
+|---|---|---|
+| Foto de comprobante | vacío | `[FOTO: …]` |
+| Foto + texto | vacío | `[FOTO: …] Junto escribió: …` |
+| PDF | vacío | aviso de documento |
+| Audio | transcripción | transcripción |
+| Texto | texto | texto |
+| Sticker | vacío | aviso de archivo no legible |
+
+Archivo para importar: `5587862_fix_foto.json` (solo cambia el mensaje del módulo 12).
