@@ -30,3 +30,12 @@ Script: `citas/anticipos.py 5645150_sin_buenfin.json 5645150_anticipos.json`
 - Revisión de citas creadas por el bot (nov–dic): duraciones correctas; problemas vistos y
   ahora cubiertos: citas simultáneas en el mismo calendario, summary con precio, formato
   de description variable, una hora de inicio 15:09.
+
+## Fix 9 dic — servicio cambiado y monto mal leído (`citas/fix_servicio_monto.py`)
+Caso: clienta pidió "limpieza facial"; mandó varias fotos juntas (7 ejecuciones a la vez, en paralelo, sobre el mismo hilo del agente) y el resumen del anticipo salió como "Eliminación de verrugas". Después un comprobante de $300.00 se leyó como 30000, se aceptó como COINCIDE y el evento quedó con "Resta: $-29301".
+Cambios:
+- Prompt: el servicio es el que el cliente pide con palabras; si es genérico se le muestran las opciones; fotos/anuncios no lo cambian; varias fotos seguidas = una sola respuesta.
+- Mensaje de anticipo: servicio escrito de forma natural + "Si algo no es correcto, dígame antes de transferir".
+- Montos: mayor que el precio total = MONTO_DISTINTO; resto nunca negativo.
+- Visión (501): MONTO con punto decimal; centavos elevados ($300⁰⁰ = 300.00).
+- `metadata.scenario.sequential = true` (procesamiento secuencial).
