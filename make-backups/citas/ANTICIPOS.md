@@ -53,4 +53,5 @@ Cambios (solo el prompt del agente, módulo 3; editado directo en Make y compara
 Sin cambios: el monto debe cuadrar (±$1, sin pasar del precio total) y el correo al spa para verificar en el banco.
 Probado con el módulo 3 en hilos falsos: 7309 + "Misael Leopoldo L" pasa la revisión de cuenta; la pantalla
 "Cuenta destino encontrada" se confirma como correcta; un comprobante a otra persona da CUENTA_DISTINTA.
-No se probó el agendado completo (crearía una cita real).
+Agendado completo probado el 30 dic en un hilo falso: comprobante a 7309 -> COINCIDE, evento creado en FACIAL
+con datos correctos y borrado después. Sin probar: lectura de la foto original y envíos de WhatsApp y correo en ese caso.
